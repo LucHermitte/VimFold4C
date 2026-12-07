@@ -254,7 +254,7 @@ function! lh#c#fold#expr(lnum) abort
         let b:fold_data.context[a:lnum] = '#if'
         return s:IncrFoldLevel(a:lnum, 1)
         " else: we ignore the first which is likelly an anti-reinclusion
-        " guard
+        " guard, which we don't want to fold
       endif
     elseif line =~ '^\s*#\s*if'
       let b:fold_data.context[a:lnum] = '#if'
@@ -643,8 +643,12 @@ function! s:IsACommentLine(lnum, or_blank) abort
     " C++ comment line / empty line => continue
     return 1
   elseif line =~ '\S.*\(//\|/\*.\+\*/\)'
-    " Not a comment line => break
-    return 0
+    " Not a comment line, => return f the start is not in a comment context
+    let first_non_space = match(line, '\S')
+    " the line is not empty (see previous if) => assert first_non_space >= 0
+    let id = synIDattr(synID(a:lnum, first_non_space, 0), 'name')
+    return id =~? 'comment\|doxygen'
+    " TODO: support cases like "stillincomment*/ toto /*comment*/"
   else
     let id = synIDattr(synID(a:lnum, strlen(line)-1, 0), 'name')
     return id =~? 'comment\|doxygen'
