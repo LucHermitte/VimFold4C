@@ -2,10 +2,10 @@
 " File:         mkVba/mk-vimfold4c.vim                                {{{1
 " Author:       Luc Hermitte <EMAIL:hermitte {at} free {dot} fr>
 "               <URL:http://github.com/LucHermitte/VimFold4C>
-let s:version = '320'
-" Version:      3.2.0
+let s:version = '321'
+" Version:      3.2.1
 " Created:      18th Sep 2014
-" Last Update:  06th Nov 2018
+" Last Update:  07th Dec 2026
 "------------------------------------------------------------------------
 " Description:
 "       Helper script to build vimfold4c tarball archive

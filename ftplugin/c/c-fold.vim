@@ -4,8 +4,8 @@
 "		<URL:http://github.com/LucHermitte/VimFold4C>
 " License:      GPLv3 with exceptions
 "               <URL:http://code.google.com/p/lh-vim/wiki/License>
-" Version:	3.2.0
-let s:k_version = 320
+" Version:	3.2.1
+let s:k_version = 321
 " Created:	06th Jan 2002
 "------------------------------------------------------------------------
 " Description:
